@@ -1,0 +1,158 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="Хранилище HospitalBDModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityType Name="Departments">
+    <Key>
+      <PropertyRef Name="Id_отделения" />
+    </Key>
+    <Property Name="Id_отделения" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Название" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="Этаж" Type="int" Nullable="false" />
+    <Property Name="Номера_комнат" Type="nvarchar" MaxLength="255" Nullable="false" />
+    <Property Name="Id_заведующего" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Doctors">
+    <Key>
+      <PropertyRef Name="Id_врача" />
+    </Key>
+    <Property Name="Id_врача" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Фамилия" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="Имя" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="Отчество" Type="nvarchar" MaxLength="100" />
+    <Property Name="Должность" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="Дата_начала_работы" Type="date" Nullable="false" />
+    <Property Name="Стаж" Type="int" StoreGeneratedPattern="Computed" />
+    <Property Name="Научное_звание" Type="nvarchar" MaxLength="100" />
+    <Property Name="Адрес" Type="nvarchar" MaxLength="255" Nullable="false" />
+    <Property Name="Id_отделения" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityType Name="MedicalHistories">
+    <Key>
+      <PropertyRef Name="Id_истории" />
+    </Key>
+    <Property Name="Id_истории" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Id_пациента" Type="int" Nullable="false" />
+    <Property Name="Id_врача" Type="int" Nullable="false" />
+    <Property Name="Диагноз" Type="nvarchar" MaxLength="500" Nullable="false" />
+    <Property Name="Дата_заболевания" Type="date" Nullable="false" />
+    <Property Name="Дата_вылечивания" Type="date" />
+    <Property Name="Вид_лечения" Type="nvarchar" MaxLength="50" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Patients">
+    <Key>
+      <PropertyRef Name="Id_пациента" />
+    </Key>
+    <Property Name="Id_пациента" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Фамилия" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="Имя" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="Отчество" Type="nvarchar" MaxLength="100" />
+    <Property Name="Дата_рождения" Type="date" Nullable="false" />
+    <Property Name="Возраст" Type="int" StoreGeneratedPattern="Computed" />
+    <Property Name="Адрес" Type="nvarchar" MaxLength="255" Nullable="false" />
+    <Property Name="Город" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="Пол" Type="char" MaxLength="1" Nullable="false" />
+    <Property Name="Паспорт" Type="nvarchar" MaxLength="11" Nullable="true" />
+    <Property Name="Полис_ОМС" Type="nvarchar" MaxLength="16" Nullable="true" />
+    <Property Name="ИНН" Type="nvarchar" MaxLength="12" Nullable="true" />
+    <Property Name="СНИЛС" Type="nvarchar" MaxLength="14" Nullable="true" />
+    <Property Name="Телефон" Type="nvarchar" MaxLength="18" Nullable="true" />
+  </EntityType>
+  <EntityType Name="TreatmentSheets">
+    <Key>
+      <PropertyRef Name="Id_записи" />
+    </Key>
+    <Property Name="Id_записи" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Id_истории" Type="int" Nullable="false" />
+    <Property Name="Дата_лечения" Type="date" Nullable="false" />
+    <Property Name="Лекарства" Type="nvarchar" MaxLength="500" Nullable="false" />
+    <Property Name="Температура" Type="decimal" Precision="3" Scale="1" Nullable="false" />
+    <Property Name="Давление" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="Состояние" Type="nvarchar" MaxLength="100" Nullable="false" />
+  </EntityType>
+  <Association Name="FK_Departments_Doctors_Head">
+    <End Role="Doctors" Type="Self.Doctors" Multiplicity="1" />
+    <End Role="Departments" Type="Self.Departments" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Doctors">
+        <PropertyRef Name="Id_врача" />
+      </Principal>
+      <Dependent Role="Departments">
+        <PropertyRef Name="Id_заведующего" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Doctors_Departments">
+    <End Role="Departments" Type="Self.Departments" Multiplicity="1" />
+    <End Role="Doctors" Type="Self.Doctors" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Departments">
+        <PropertyRef Name="Id_отделения" />
+      </Principal>
+      <Dependent Role="Doctors">
+        <PropertyRef Name="Id_отделения" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_MedicalHistories_Doctors">
+    <End Role="Doctors" Type="Self.Doctors" Multiplicity="1" />
+    <End Role="MedicalHistories" Type="Self.MedicalHistories" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Doctors">
+        <PropertyRef Name="Id_врача" />
+      </Principal>
+      <Dependent Role="MedicalHistories">
+        <PropertyRef Name="Id_врача" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_MedicalHistories_Patients">
+    <End Role="Patients" Type="Self.Patients" Multiplicity="1" />
+    <End Role="MedicalHistories" Type="Self.MedicalHistories" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Patients">
+        <PropertyRef Name="Id_пациента" />
+      </Principal>
+      <Dependent Role="MedicalHistories">
+        <PropertyRef Name="Id_пациента" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_TreatmentSheets_MedicalHistories">
+    <End Role="MedicalHistories" Type="Self.MedicalHistories" Multiplicity="1" />
+    <End Role="TreatmentSheets" Type="Self.TreatmentSheets" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="MedicalHistories">
+        <PropertyRef Name="Id_истории" />
+      </Principal>
+      <Dependent Role="TreatmentSheets">
+        <PropertyRef Name="Id_истории" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="Хранилище HospitalBDModelContainer">
+    <EntitySet Name="Departments" EntityType="Self.Departments" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Doctors" EntityType="Self.Doctors" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="MedicalHistories" EntityType="Self.MedicalHistories" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Patients" EntityType="Self.Patients" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="TreatmentSheets" EntityType="Self.TreatmentSheets" Schema="dbo" store:Type="Tables" />
+    <AssociationSet Name="FK_Departments_Doctors_Head" Association="Self.FK_Departments_Doctors_Head">
+      <End Role="Doctors" EntitySet="Doctors" />
+      <End Role="Departments" EntitySet="Departments" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Doctors_Departments" Association="Self.FK_Doctors_Departments">
+      <End Role="Departments" EntitySet="Departments" />
+      <End Role="Doctors" EntitySet="Doctors" />
+    </AssociationSet>
+    <AssociationSet Name="FK_MedicalHistories_Doctors" Association="Self.FK_MedicalHistories_Doctors">
+      <End Role="Doctors" EntitySet="Doctors" />
+      <End Role="MedicalHistories" EntitySet="MedicalHistories" />
+    </AssociationSet>
+    <AssociationSet Name="FK_MedicalHistories_Patients" Association="Self.FK_MedicalHistories_Patients">
+      <End Role="Patients" EntitySet="Patients" />
+      <End Role="MedicalHistories" EntitySet="MedicalHistories" />
+    </AssociationSet>
+    <AssociationSet Name="FK_TreatmentSheets_MedicalHistories" Association="Self.FK_TreatmentSheets_MedicalHistories">
+      <End Role="MedicalHistories" EntitySet="MedicalHistories" />
+      <End Role="TreatmentSheets" EntitySet="TreatmentSheets" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

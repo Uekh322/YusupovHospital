@@ -1,4 +1,4 @@
-﻿<?xml version='1.0' encoding='utf-8'?>
+<?xml version='1.0' encoding='utf-8'?>
 <Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="15.0">
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
@@ -118,6 +118,7 @@
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
+    <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
@@ -149,4 +150,4 @@
     <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
-<ItemGroup><PackageReference Include="EntityFramework" Version="6.5.2" /><Reference Include="System.Configuration" /><Reference Include="System.ComponentModel.DataAnnotations" /></ItemGroup><ItemGroup><Compile Include="Infrastructure\HospitalSession.cs" /><Compile Include="Infrastructure\Manager.cs" /><Compile Include="Infrastructure\PatientService.cs" /><Compile Include="Infrastructure\PatientSupport.cs" /><Page Include="Pages\LoginPage.xaml"><Generator>MSBuild:Compile</Generator></Page><Compile Include="Pages\LoginPage.xaml.cs"><DependentUpon>LoginPage.xaml</DependentUpon></Compile><Page Include="Pages\MedicalPage.xaml"><Generator>MSBuild:Compile</Generator></Page><Compile Include="Pages\MedicalPage.xaml.cs"><DependentUpon>MedicalPage.xaml</DependentUpon></Compile><Page Include="Pages\PatientEditPage.xaml"><Generator>MSBuild:Compile</Generator></Page><Compile Include="Pages\PatientEditPage.xaml.cs"><DependentUpon>PatientEditPage.xaml</DependentUpon></Compile><Page Include="Pages\PatientsPage.xaml"><Generator>MSBuild:Compile</Generator></Page><Compile Include="Pages\PatientsPage.xaml.cs"><DependentUpon>PatientsPage.xaml</DependentUpon></Compile><Page Include="Pages\ReferencesPage.xaml"><Generator>MSBuild:Compile</Generator></Page><Compile Include="Pages\ReferencesPage.xaml.cs"><DependentUpon>ReferencesPage.xaml</DependentUpon></Compile></ItemGroup></Project>
+<ItemGroup><Reference Include="EntityFramework"><HintPath>..\packages\EntityFramework.6.5.2\lib\net45\EntityFramework.dll</HintPath><Private>True</Private></Reference><Reference Include="EntityFramework.SqlServer"><HintPath>..\packages\EntityFramework.6.5.2\lib\net45\EntityFramework.SqlServer.dll</HintPath><Private>True</Private></Reference><Reference Include="System.Configuration" /><Reference Include="System.ComponentModel.DataAnnotations" /></ItemGroup><ItemGroup><Compile Include="Infrastructure\HospitalSession.cs" /><Compile Include="Infrastructure\Manager.cs" /><Compile Include="Infrastructure\PatientService.cs" /><Compile Include="Infrastructure\PatientSupport.cs" /><Page Include="Pages\LoginPage.xaml"><Generator>MSBuild:Compile</Generator></Page><Compile Include="Pages\LoginPage.xaml.cs"><DependentUpon>LoginPage.xaml</DependentUpon></Compile><Page Include="Pages\MedicalPage.xaml"><Generator>MSBuild:Compile</Generator></Page><Compile Include="Pages\MedicalPage.xaml.cs"><DependentUpon>MedicalPage.xaml</DependentUpon></Compile><Page Include="Pages\PatientEditPage.xaml"><Generator>MSBuild:Compile</Generator></Page><Compile Include="Pages\PatientEditPage.xaml.cs"><DependentUpon>PatientEditPage.xaml</DependentUpon></Compile><Page Include="Pages\PatientsPage.xaml"><Generator>MSBuild:Compile</Generator></Page><Compile Include="Pages\PatientsPage.xaml.cs"><DependentUpon>PatientsPage.xaml</DependentUpon></Compile><Page Include="Pages\ReferencesPage.xaml"><Generator>MSBuild:Compile</Generator></Page><Compile Include="Pages\ReferencesPage.xaml.cs"><DependentUpon>ReferencesPage.xaml</DependentUpon></Compile></ItemGroup></Project>

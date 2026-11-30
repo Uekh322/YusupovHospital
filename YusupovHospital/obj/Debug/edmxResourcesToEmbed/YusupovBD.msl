@@ -1,0 +1,78 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="Хранилище HospitalBDModelContainer" CdmEntityContainer="HospitalBDEntities">
+    <EntitySetMapping Name="Departments">
+      <EntityTypeMapping TypeName="HospitalBDModel.Departments">
+        <MappingFragment StoreEntitySet="Departments">
+          <ScalarProperty Name="Id_отделения" ColumnName="Id_отделения" />
+          <ScalarProperty Name="Название" ColumnName="Название" />
+          <ScalarProperty Name="Этаж" ColumnName="Этаж" />
+          <ScalarProperty Name="Номера_комнат" ColumnName="Номера_комнат" />
+          <ScalarProperty Name="Id_заведующего" ColumnName="Id_заведующего" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Doctors">
+      <EntityTypeMapping TypeName="HospitalBDModel.Doctors">
+        <MappingFragment StoreEntitySet="Doctors">
+          <ScalarProperty Name="Id_врача" ColumnName="Id_врача" />
+          <ScalarProperty Name="Фамилия" ColumnName="Фамилия" />
+          <ScalarProperty Name="Имя" ColumnName="Имя" />
+          <ScalarProperty Name="Отчество" ColumnName="Отчество" />
+          <ScalarProperty Name="Должность" ColumnName="Должность" />
+          <ScalarProperty Name="Дата_начала_работы" ColumnName="Дата_начала_работы" />
+          <ScalarProperty Name="Стаж" ColumnName="Стаж" />
+          <ScalarProperty Name="Научное_звание" ColumnName="Научное_звание" />
+          <ScalarProperty Name="Адрес" ColumnName="Адрес" />
+          <ScalarProperty Name="Id_отделения" ColumnName="Id_отделения" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="MedicalHistories">
+      <EntityTypeMapping TypeName="HospitalBDModel.MedicalHistories">
+        <MappingFragment StoreEntitySet="MedicalHistories">
+          <ScalarProperty Name="Id_истории" ColumnName="Id_истории" />
+          <ScalarProperty Name="Id_пациента" ColumnName="Id_пациента" />
+          <ScalarProperty Name="Id_врача" ColumnName="Id_врача" />
+          <ScalarProperty Name="Диагноз" ColumnName="Диагноз" />
+          <ScalarProperty Name="Дата_заболевания" ColumnName="Дата_заболевания" />
+          <ScalarProperty Name="Дата_вылечивания" ColumnName="Дата_вылечивания" />
+          <ScalarProperty Name="Вид_лечения" ColumnName="Вид_лечения" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Patients">
+      <EntityTypeMapping TypeName="HospitalBDModel.Patients">
+        <MappingFragment StoreEntitySet="Patients">
+          <ScalarProperty Name="Id_пациента" ColumnName="Id_пациента" />
+          <ScalarProperty Name="Фамилия" ColumnName="Фамилия" />
+          <ScalarProperty Name="Имя" ColumnName="Имя" />
+          <ScalarProperty Name="Отчество" ColumnName="Отчество" />
+          <ScalarProperty Name="Дата_рождения" ColumnName="Дата_рождения" />
+          <ScalarProperty Name="Возраст" ColumnName="Возраст" />
+          <ScalarProperty Name="Адрес" ColumnName="Адрес" />
+          <ScalarProperty Name="Город" ColumnName="Город" />
+          <ScalarProperty Name="Пол" ColumnName="Пол" />
+          <ScalarProperty Name="Паспорт" ColumnName="Паспорт" />
+          <ScalarProperty Name="Полис_ОМС" ColumnName="Полис_ОМС" />
+          <ScalarProperty Name="ИНН" ColumnName="ИНН" />
+          <ScalarProperty Name="СНИЛС" ColumnName="СНИЛС" />
+          <ScalarProperty Name="Телефон" ColumnName="Телефон" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="TreatmentSheets">
+      <EntityTypeMapping TypeName="HospitalBDModel.TreatmentSheets">
+        <MappingFragment StoreEntitySet="TreatmentSheets">
+          <ScalarProperty Name="Id_записи" ColumnName="Id_записи" />
+          <ScalarProperty Name="Id_истории" ColumnName="Id_истории" />
+          <ScalarProperty Name="Дата_лечения" ColumnName="Дата_лечения" />
+          <ScalarProperty Name="Лекарства" ColumnName="Лекарства" />
+          <ScalarProperty Name="Температура" ColumnName="Температура" />
+          <ScalarProperty Name="Давление" ColumnName="Давление" />
+          <ScalarProperty Name="Состояние" ColumnName="Состояние" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+  </EntityContainerMapping>
+</Mapping>
